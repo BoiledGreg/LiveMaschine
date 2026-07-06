@@ -33,6 +33,40 @@ Placeholder install locations:
 
 After copying the folder, restart Ableton Live and select `LiveMaschine` as a Control Surface in Ableton's preferences.
 
+## Development Workflow
+
+During development, the repository should remain the single source of truth.
+
+Instead of manually copying files into Ableton after every change, use a Windows directory junction. The junction creates an Ableton-side `LiveMaschine` folder entry that points directly to this repository's Remote Script source folder:
+
+```text
+C:\ProgramData\Ableton\Live 12 Suite\Resources\MIDI Remote Scripts\LiveMaschine
+```
+
+points to:
+
+```text
+C:\Users\beake\LiveMaschine\src\LiveMaschine
+```
+
+To install the development junction, run:
+
+```bat
+tools\install-dev-link.bat
+```
+
+If Windows blocks access to Ableton's installation folder, run the script as Administrator.
+
+To remove the development junction, run:
+
+```bat
+tools\remove-dev-link.bat
+```
+
+The remove script only removes the junction inside Ableton's Remote Scripts folder. It does not delete the repository or the source files.
+
+During development, edit files in this repository only. Do not edit the Ableton installation folder directly.
+
 ## Testing
 
 After Ableton loads the script, open Ableton's `Log.txt` and look for:
@@ -40,4 +74,3 @@ After Ableton loads the script, open Ableton's `Log.txt` and look for:
 ```text
 LiveMaschine loaded
 ```
-
