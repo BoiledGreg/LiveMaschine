@@ -74,3 +74,11 @@ After Ableton loads the script, open Ableton's `Log.txt` and look for:
 ```text
 LiveMaschine loaded
 ```
+## Development Philosophy
+
+- Use small milestones with clear pass/fail checkpoints.
+- Prefer test-driven development where practical.
+- Build a session-first controller before broader features.
+- Treat this repository as the source of truth for decisions and notes.
+- Keep architecture simple until real needs appear.
+- Avoid implementing features before they are needed.
